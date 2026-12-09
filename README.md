@@ -46,4 +46,17 @@ Near-me results use straight-line haversine distances, both miles and km. Addres
 
 We use PostHog for anonymous usage analytics. Every HTML page includes `assets/analytics.js`, using the [official PostHog loader](https://posthog.com/docs/libraries/js). The public client project key is intentionally committed; blocked analytics does not affect application code.
 
-`SITE_URL` is the single setting for absolute metadata and RSS URLs. The workflow defaults it to the current Pages project address; locally `node scripts/build.mjs` uses the same default. Source HTML uses `%%SITE_URL%%`; serve `_site/` to preview resolved metadata and nested 404 behavior. For a custom domain, set the repository Actions variable `SITE_URL` to the full HTTPS domain URL with trailing slash, configure the Pages custom domain, and add a `CNAME` file containing the domain (the build copies it). For example: `SITE_URL=https://example.org/ node scripts/build.mjs`. Navigation, assets and data URLs stay relative at both locations.
+## Deployments
+
+The source repository deploys the preview at https://alfred-pennyworth-ai.github.io/datacenterwatch/. Preview pages have `noindex`, canonical links to production, and a Feedback button that opens a GitHub issue draft in this repository. Production is https://alfred-pennyworth-ai.github.io/datacenterwatch-prod/ and has self-canonical pages with no feedback assets. Both environments keep 404 pages unindexed.
+
+The existing weekly refresh, main pushes and manual runs build both outputs after validation and data persistence. The preview uses `_site/`; the `prod-site` artifact is published into `site/` in `alfred-pennyworth-ai/datacenterwatch-prod`, preserving that repository's README. Its Pages workflow comes from `deploy/prod-pages.yml`. Configure the source repository secret `PROD_DEPLOY_KEY` with a write-enabled deploy key for the production repository. Production publishing waits for preview deployment and never force-pushes.
+
+Actions variables `SITE_URL` and `PROD_SITE_URL` override the preview and production URLs respectively. Locally, `DEPLOY_ENV=preview|prod` defaults to preview; `FEEDBACK=1|0` defaults on for preview and off for production. `SITE_URL` controls metadata and RSS URLs, and `PROD_URL` controls preview canonical links (defaults to the production Pages URL). URLs must use HTTP(S), without credentials, query or fragment; trailing slashes are normalized. Analytics records the site and deployment environment. `GITHUB_SHA`, when set, supplies the short build commit shown in feedback context.
+
+```sh
+DEPLOY_ENV=preview FEEDBACK=1 SITE_URL=https://alfred-pennyworth-ai.github.io/datacenterwatch/ node scripts/build.mjs _site
+DEPLOY_ENV=prod FEEDBACK=0 SITE_URL=https://alfred-pennyworth-ai.github.io/datacenterwatch-prod/ node scripts/build.mjs _prod
+```
+
+Navigation, assets and data URLs stay relative. For a production custom domain, set `PROD_SITE_URL` to its full HTTPS URL with trailing slash and configure that domain in production Pages settings. The build writes CNAME only for production on a custom host; preview never copies a source CNAME. Serve the output directory to inspect resolved metadata and nested 404 behavior. Builds retain the existing history and RSS generation in `data/`; preview feeds use the preview URL.

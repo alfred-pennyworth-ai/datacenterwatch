@@ -29,6 +29,7 @@ test('builds at both bases, with portable links, valid RSS and nested 404 analyt
   }));
   for (const site of [undefined, 'https://example.org/', 'https://example.org/datacenterwatch/']) {
     const env = { ...process.env };
+    env.PROD_URL = site || 'https://example.org/production/';
     if (site) env.SITE_URL = site;
     else delete env.SITE_URL;
     execFileSync(process.execPath, ['scripts/build.mjs'], { env, cwd: directory });
