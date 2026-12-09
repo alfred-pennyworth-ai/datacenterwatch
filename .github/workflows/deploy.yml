@@ -26,6 +26,8 @@ jobs:
       - name: Refresh and validate before persisting
         id: refresh
         shell: bash
+        env:
+          SITE_URL: ${{ env.PREVIEW_URL }}
         run: |
           if node scripts/refresh.mjs; then
             echo "valid=true" >> "$GITHUB_OUTPUT"
