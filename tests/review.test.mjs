@@ -192,7 +192,7 @@ test('dates handle missing attempt timestamps and only claim retention for exist
   t.after(() => { globalThis.fetch = originalFetch; delete globalThis.document; });
   for (const retained of [true, false]) {
     const node = {};
-    globalThis.document = { getElementById: id => id === 'osm-date' ? node : null };
+    globalThis.document = { getElementById: id => id === 'osm-date' ? node : null, querySelectorAll: () => [] };
     globalThis.fetch = async url => new Response(JSON.stringify(
       url.includes('refresh-status') ? { osm: { ok: false } } :
       url.includes('osm') && retained ? { fetched_at: '2026-01-01' } : null));
