@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="assets/analytics.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sources & method · Datacenterwatch</title>
+    <meta
+      name="description"
+      content="Data sources, licences, refresh dates, geocoding and limitations of Datacenterwatch."
+    />
+    <meta property="og:title" content="Sources & method · Datacenterwatch" />
+    <meta
+      property="og:description"
+      content="Data sources, licences, refresh dates, geocoding and limitations of Datacenterwatch."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="%%SITE_URL%%about.html"
+    />
+    <meta property="og:site_name" content="Datacenterwatch" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sources & method · Datacenterwatch" />
+    <meta
+      name="twitter:description"
+      content="Data sources, licences, refresh dates, geocoding and limitations of Datacenterwatch."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Weekly changes"
+      href="data/changes.xml"
+    />
+    <script type="module" src="assets/dates.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="index.html">datacenter<span>watch</span></a
+        ><a href="index.html">Explore</a
+        ><a href="changes.html">Weekly changes</a
+        ><a href="about.html">Sources &amp; method</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="prose">
+        <div class="eyebrow">Sources &amp; attribution</div>
+        <h1>Trace the data.</h1>
+        <p class="intro">
+          A public, static view of US data center development. Source coverage
+          and inferred statuses have limits; consult the linked records before
+          making decisions.
+        </p>
+        <h2>Epoch AI</h2>
+        <p>
+          Epoch AI, 'AI data centers'. Published online at epoch.ai. Retrieved
+          from
+          <a href="https://epoch.ai/data/ai-data-centers"
+            >'https://epoch.ai/data/ai-data-centers'</a
+          >
+          [online resource], licence
+          <a href="https://creativecommons.org/licenses/by/4.0/"
+            >https://creativecommons.org/licenses/by/4.0/</a
+          >. <span id="epoch-date">Retrieval date unavailable.</span>
+        </p>
+        <p>
+          We filter the CSV to United States projects, strip confidence tags for
+          display and preserve those tags in the JSON confidence field. Power,
+          H100-equivalent compute and capital cost figures are Epoch’s
+          estimates. The latest non-future timeline record supplies the
+          construction note. Map categories use operational buildings or power,
+          then construction wording; the full source note is retained. Epoch
+          covers large AI data centers, not all data centers.
+        </p>
+        <h2>OpenStreetMap</h2>
+        <p>
+          <a href="https://www.openstreetmap.org/copyright"
+            >© OpenStreetMap contributors</a
+          >, licensed under the
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/"
+            >Open Database License (ODbL)</a
+          >. <span id="osm-date">Retrieval date unavailable.</span> We query US
+          <code>telecom=data_center</code> nodes, ways and relations through
+          <a href="https://overpass-api.de/">Overpass</a>. Ways and relations
+          use their bounding-box center. Coverage is uneven, tags may be
+          outdated, and centers are approximate. Low-zoom dots group nearby
+          elements; counts retain all elements. OSM and Epoch are separate
+          datasets and may describe the same site; their counts must not be
+          added together.
+        </p>
+        <p>
+          Map tiles: © OpenStreetMap contributors. Tiles are loaded only for the
+          visible map, with browser caching; no bulk download or prefetch. See
+          the
+          <a href="https://operations.osmfoundation.org/policies/tiles/"
+            >tile usage policy</a
+          >.
+        </p>
+        <h2>Moratoriums</h2>
+        <p>
+          Seed and source discovery:
+          <a href="https://datacentercensus.com/moratoriums"
+            >Data Center Census</a
+          >,
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          <span id="moratorium-date">Seed retrieval date unavailable.</span> The
+          hand-curated list contains county and state actions only; see that
+          tracker for city, town and township actions. Summaries are shortened
+          and rewritten. Every row links to its original reporting or official
+          document. The list may lag and is not an exhaustive legal inventory.
+        </p>
+        <p>
+          Statuses are computed at build time. Exact dates plus unqualified
+          durations or explicit end dates support an inferred in-force/expired
+          result; permanent bans are in force unless superseded. Rejections
+          remain rejected. Lifted and court-set-aside actions are marked
+          expired. Later adopted/extended actions supersede earlier pauses in
+          the same jurisdiction. Ambiguous durations, month-only starts,
+          reported dates and pending proposals remain unknown unless an exact
+          end date is given. Expiration is evaluated at midnight UTC on the end
+          date. Conditions that might end a pause early are not monitored
+          automatically. Weekly URL checks flag rows only when all linked
+          sources fail; an HTTP success does not verify the legal claim.
+        </p>
+        <h2>Geocoding &amp; near me</h2>
+        <p>
+          Epoch addresses are geocoded once and cached using the free
+          <a href="https://geocoding.geo.census.gov/">US Census Geocoder</a>,
+          with <a href="https://nominatim.org/">Nominatim</a> as fallback under
+          its
+          <a href="https://operations.osmfoundation.org/policies/nominatim/"
+            >usage policy</a
+          >. Nominatim uses OpenStreetMap data (ODbL). Geocoded points preserve
+          method and address/city/ZIP precision; county and FIPS are retained
+          where available. Unmatched addresses remain in the table as “location
+          not mapped.”
+        </p>
+        <p>
+          Near-me distances use the haversine formula (straight-line distances).
+          Search results and browser coordinates may be approximate. Browser
+          geolocation uses one reverse lookup for state/county; a failed lookup
+          still permits distances but cannot establish local moratorium
+          coverage. County matches require a matching state. A missing result
+          does not mean there are no nearby facilities or restrictions.
+        </p>
+        <h2>Privacy</h2><p>We use PostHog for anonymous usage analytics.</p>
+        <h2>Refresh &amp; history</h2>
+        <p>
+          GitHub Actions refreshes data Mondays at 07:40 UTC and on manual runs.
+          Push runs reuse generated datasets when available and fetch missing
+          files. Source failures retain the previous successful data and its
+          original retrieval timestamp. No API keys or paid feeds are used.
+          Dataset diffs track additions/removals and changes to Epoch power,
+          H100e and timeline notes, OSM renames, and newly curated moratorium
+          rows. The first successful snapshot of each source records a baseline;
+          history is append-only.
+        </p>
+        <p>
+          <a href="data/epoch.json">Epoch JSON</a> ·
+          <a href="data/osm.json">OSM JSON</a> ·
+          <a href="data/moratoriums.json">Curated actions</a> ·
+          <a href="data/source-checks.json">Source checks</a> ·
+          <a href="data/changes.json">Change history</a>
+        </p>
+        <p id="checks-date"></p>
+      </div>
+    </main>
+    <footer>
+      Public data. Visible sources. Updated weekly.
+      <a href="about.html">Sources &amp; attribution</a> ·
+      <a href="data/changes.xml">RSS feed</a>
+      <div id="fetch-dates"></div>
+    </footer>
+  </body>
+</html>

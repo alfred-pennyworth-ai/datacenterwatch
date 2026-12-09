@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="assets/analytics.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>US data centers & moratoriums · Datacenterwatch</title>
+    <meta
+      name="description"
+      content="Explore large AI data center projects, OpenStreetMap facilities and sourced county and state moratorium actions."
+    />
+    <meta
+      property="og:title"
+      content="US data centers & moratoriums · Datacenterwatch"
+    />
+    <meta
+      property="og:description"
+      content="Explore large AI data center projects, OpenStreetMap facilities and sourced county and state moratorium actions."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="%%SITE_URL%%"
+    />
+    <meta property="og:site_name" content="Datacenterwatch" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="US data centers & moratoriums · Datacenterwatch"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore large AI data center projects, OpenStreetMap facilities and sourced county and state moratorium actions."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Weekly changes"
+      href="data/changes.xml"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script type="module" src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="index.html">datacenter<span>watch</span></a
+        ><a href="index.html">Explore</a
+        ><a href="changes.html">Weekly changes</a
+        ><a href="about.html">Sources &amp; method</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="eyebrow">US infrastructure / public record</div>
+      <h1>Where computing meets communities.</h1>
+      <p class="intro">
+        Explore large AI data center projects, nearby facilities, and the county
+        and state actions shaping their development. Every dataset has a
+        source—and limits.
+      </p>
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <strong id="epoch-count">—</strong><span>Epoch AI projects · US</span>
+        </div>
+        <div class="stat">
+          <strong id="osm-count">—</strong><span>OpenStreetMap facilities</span>
+        </div>
+        <div class="stat">
+          <strong id="pause-count">—</strong
+          ><span>Jurisdictions with inferred active pauses</span>
+        </div>
+      </div>
+      <div id="data-status" class="status" role="status">
+        Loading source data…
+      </div>
+      <section aria-labelledby="explore-heading">
+        <h2 id="explore-heading">Explore the map</h2>
+        <div class="controls">
+          <label
+            >State<select id="state">
+              <option value="">All states</option>
+            </select></label
+          ><label
+            >Search projects<input
+              id="search"
+              type="search"
+              placeholder="Name, owner, user or address" /></label
+          ><label class="check"
+            ><input id="osm-toggle" type="checkbox" />Show OpenStreetMap
+            facilities</label
+          >
+        </div>
+        <div class="map-layout">
+          <div
+            id="map"
+            role="region"
+            aria-label="Map of US data center projects"
+          ></div>
+          <aside class="map-aside">
+            <h3>Moratoriums in force</h3>
+            <p class="small">
+              Inferred from dated actions and duration, not a legal
+              determination. Historical actions remain in the table.
+            </p>
+            <ul id="active-pauses"></ul>
+          </aside>
+        </div>
+        <div class="legend">
+          <span><i class="dot operating"></i>Operating</span
+          ><span><i class="dot construction"></i>Construction</span
+          ><span><i class="dot unknown"></i>Status unavailable / other</span
+          ><span><i class="dot osm"></i>OSM facility</span
+          ><span
+            >Epoch circle area scales with estimated MW. OSM dots grouped below
+            zoom 9. State filtering uses OSM address tags; untagged facilities
+            are omitted.</span
+          >
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="near-heading">
+        <h2 id="near-heading">What’s near you?</h2>
+        <p class="small">
+          Location is used in your browser. Address searches and county lookups
+          are sent to <a href="https://nominatim.org/">Nominatim</a> (©
+          OpenStreetMap contributors); no location is saved by this site.
+        </p>
+        <form id="near-form" class="controls">
+          <label
+            >US ZIP, city, address or lat,lon<input
+              id="near-query"
+              required
+              autocomplete="street-address"
+              placeholder="e.g. Abilene, TX" /></label
+          ><button id="near-submit" type="submit">Find nearby</button
+          ><button type="button" id="locate">Use my location</button
+          ><label
+            >Radius<select id="radius">
+              <option value="25">25 miles</option>
+              <option value="50" selected>50 miles</option>
+              <option value="100">100 miles</option>
+              <option value="250">250 miles</option>
+            </select></label
+          >
+        </form>
+        <div id="near-status" role="status"></div>
+        <div id="near-results" class="near-results"></div>
+      </section>
+      <section>
+        <h2>
+          Large AI projects <span class="small" id="project-total"></span>
+        </h2>
+        <p class="small">
+          Power, H100 equivalents and capital costs are
+          <strong>Epoch AI’s estimates</strong>. Unmapped projects remain
+          listed. Select column headings to sort.
+        </p>
+        <div class="table-wrap">
+          <table id="projects">
+            <caption class="small">
+              Epoch AI US projects
+            </caption>
+            <thead>
+              <tr>
+                <th><button data-sort="name">Project ↕</button></th>
+                <th><button data-sort="owner">Owner ↕</button></th>
+                <th><button data-sort="users">Users ↕</button></th>
+                <th><button data-sort="power">MW ↕</button></th>
+                <th><button data-sort="h100">H100e ↕</button></th>
+                <th><button data-sort="capex">Capex $bn ↕</button></th>
+                <th><button data-sort="address">Address / state ↕</button></th>
+                <th><button data-sort="county">County ↕</button></th>
+                <th>Sources</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2>County &amp; state moratorium actions</h2>
+        <p>
+          One row per action, including rejections and expired pauses. City,
+          town and township actions are outside this site’s scope; see
+          <a href="https://datacentercensus.com/moratoriums"
+            >Data Center Census’s local tracker</a
+          >.
+        </p>
+        <div class="controls">
+          <label
+            >Action status<select id="moratorium-status">
+              <option value="">All statuses</option>
+              <option value="in_force">In force (inferred)</option>
+              <option value="expired">Expired / superseded / lifted</option>
+              <option value="rejected">Rejected</option>
+              <option value="unknown">Unknown</option>
+            </select></label
+          ><span class="small"
+            >Uses the state filter above. Unknown means dates or legal effect
+            cannot be computed reliably.</span
+          >
+        </div>
+        <div class="table-wrap">
+          <table id="moratoriums">
+            <caption class="small" id="moratorium-total">
+              Sourced actions
+            </caption>
+            <thead>
+              <tr>
+                <th>Jurisdiction</th>
+                <th>Action / date</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th>Summary / sources</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Public data. Visible sources. Updated weekly.
+      <a href="about.html">Sources &amp; attribution</a> ·
+      <a href="data/changes.xml">RSS feed</a>
+      <div id="fetch-dates"></div>
+    </footer>
+  </body>
+</html>

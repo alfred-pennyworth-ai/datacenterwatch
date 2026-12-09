@@ -1,0 +1,11 @@
+import { read } from "./lib.mjs";
+import { fetchEpoch } from "./fetch-epoch.mjs";
+import { fetchOSM } from "./fetch-osm.mjs";
+import { geocode } from "./geocode.mjs";
+import { checkSources } from "./check-sources.mjs";
+const full = process.env.GITHUB_EVENT_NAME !== "push";
+if (full || !(await read("epoch"))) await fetchEpoch();
+if (full || !(await read("osm"))) await fetchOSM();
+await geocode();
+if (full || !(await read("source-checks"))) await checkSources();
+await import("./build.mjs");

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="assets/analytics.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weekly changes · Datacenterwatch</title>
+    <meta
+      name="description"
+      content="An append-only record of changes in Epoch AI, OpenStreetMap and the curated moratorium list."
+    />
+    <meta property="og:title" content="Weekly changes · Datacenterwatch" />
+    <meta
+      property="og:description"
+      content="An append-only record of changes in Epoch AI, OpenStreetMap and the curated moratorium list."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="%%SITE_URL%%changes.html"
+    />
+    <meta property="og:site_name" content="Datacenterwatch" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Weekly changes · Datacenterwatch" />
+    <meta
+      name="twitter:description"
+      content="An append-only record of changes in Epoch AI, OpenStreetMap and the curated moratorium list."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Weekly changes"
+      href="data/changes.xml"
+    />
+    <script type="module" src="assets/changes.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="index.html">datacenter<span>watch</span></a
+        ><a href="index.html">Explore</a
+        ><a href="changes.html">Weekly changes</a
+        ><a href="about.html">Sources &amp; method</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="eyebrow">Dataset history</div>
+      <h1>The weekly record.</h1>
+      <p class="intro">
+        New projects, revised estimates, map edits and newly curated actions.
+        These are changes to source datasets, not necessarily events that
+        happened that week.
+      </p>
+      <p>
+        <a href="data/changes.xml">Subscribe via RSS</a> ·
+        <a href="data/changes.json">Download JSON</a>
+      </p>
+      <p id="tracking" role="status">Loading history…</p>
+      <div id="changes-list"></div>
+    </main>
+    <footer>
+      Public data. Visible sources. Updated weekly.
+      <a href="about.html">Sources &amp; attribution</a> ·
+      <a href="data/changes.xml">RSS feed</a>
+      <div id="fetch-dates"></div>
+    </footer>
+  </body>
+</html>

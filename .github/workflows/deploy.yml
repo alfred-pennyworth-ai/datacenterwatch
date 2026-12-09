@@ -1,0 +1,70 @@
+name: Refresh and deploy Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "40 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  SITE_URL: ${{ vars.SITE_URL || 'https://alfred-pennyworth-ai.github.io/datacenterwatch/' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Refresh and validate before persisting
+        id: refresh
+        shell: bash
+        run: |
+          if node scripts/refresh.mjs; then
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+          else
+            git checkout -- data/
+            git clean -fdX -- data/
+            node scripts/build.mjs
+          fi
+          node --test tests/*.test.mjs
+      - name: Persist generated data
+        if: steps.refresh.outputs.valid == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for file in epoch.json osm.json changes.json changes.xml source-checks.json state.json moratorium-status.json geocode-cache.json refresh-status.json; do
+            if [ -f "data/$file" ]; then git add -f "data/$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public datasets and weekly history"
+            if ! git push; then
+              if git pull --rebase origin main; then
+                git push || echo "Push failed again; deploying built artifact without persisting."
+              else
+                git rebase --abort || true
+                echo "Rebase failed; deploying built artifact without persisting."
+              fi
+            fi
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

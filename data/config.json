@@ -1,0 +1,1 @@
+{"userAgent":"datacenterwatch-bot (+https://github.com/alfred-pennyworth-ai/datacenterwatch)","epochCsv":"https://epoch.ai/data/data_centers/data_centers.csv","epochZip":"https://epoch.ai/data/data_centers/data_centers.zip","overpass":"https://overpass-api.de/api/interpreter","sourceTimeoutMs":15000,"geocodeRetryDays":30,"moratoriumSeedRetrieved":"2026-12-08"}
