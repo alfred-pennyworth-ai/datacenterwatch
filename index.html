@@ -32,7 +32,10 @@
       name="twitter:description"
       content="Explore large AI data center projects, OpenStreetMap facilities and sourced county and state moratorium actions."
     />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/ds.js" defer></script>
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -41,12 +44,12 @@
     />
     <link
       rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      href="assets/leaflet/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin="anonymous"
     />
     <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      src="assets/leaflet/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin="anonymous"
       defer
@@ -54,33 +57,34 @@
     <script type="module" src="assets/app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <nav aria-label="Main">
-        <a class="brand" href="index.html">datacenter<span>watch</span></a
-        ><a href="index.html">Explore</a
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Last successful retrieval · <span id="freshness">Unavailable</span> · <a href="about.html">Sources</a></div>
+    <header class="ds-header">
+      <div class="ds-container"><nav aria-label="Main">
+        <a class="ds-brand" href="index.html">datacenter<span>watch</span></a
+        ><a href="index.html" aria-current="page">Explore</a
         ><a href="changes.html">Weekly changes</a
         ><a href="about.html">Sources &amp; method</a>
-      </nav>
+      </nav></div>
     </header>
     <main id="main">
-      <div class="eyebrow">US infrastructure / public record</div>
+      <div class="ds-hero"><div class="ds-eyebrow">US infrastructure / public record</div>
       <h1>Where computing meets communities.</h1>
-      <p class="intro">
+      <p class="ds-lead">
         Explore large AI data center projects, nearby facilities, and the county
         and state actions shaping their development. Every dataset has a
         source—and limits.
-      </p>
-      <div class="stats" aria-live="polite">
-        <div class="stat">
-          <strong id="epoch-count">—</strong><span>Epoch AI projects · US</span>
+      </p><div class="ds-pill-row"><span class="ds-pill-stat">Epoch AI US projects <strong data-project-count>Unavailable</strong></span></div></div>
+      <div class="ds-stats" aria-live="polite">
+        <div class="ds-stat">
+          <strong class="ds-stat__value" id="epoch-count">Unavailable</strong><span class="ds-stat__label">Epoch AI projects · US</span>
         </div>
-        <div class="stat">
-          <strong id="osm-count">—</strong><span>OpenStreetMap facilities</span>
+        <div class="ds-stat">
+          <strong class="ds-stat__value" id="osm-count">Unavailable</strong><span class="ds-stat__label">OpenStreetMap facilities</span>
         </div>
-        <div class="stat">
-          <strong id="pause-count">—</strong
-          ><span>Jurisdictions with inferred active pauses</span>
+        <div class="ds-stat">
+          <strong class="ds-stat__value" id="pause-count">Unavailable</strong
+          ><span class="ds-stat__label">Jurisdictions with inferred active pauses</span>
         </div>
       </div>
       <div id="data-status" class="status" role="status">
@@ -103,7 +107,7 @@
             facilities</label
           >
         </div>
-        <div class="map-layout">
+        <div class="map-layout ds-chart">
           <div
             id="map"
             role="region"
@@ -130,7 +134,7 @@
           >
         </div>
       </section>
-      <section class="panel" aria-labelledby="near-heading">
+      <section class="ds-card" aria-labelledby="near-heading">
         <h2 id="near-heading">What’s near you?</h2>
         <p class="small">
           Location is used in your browser. Address searches and county lookups
@@ -168,7 +172,7 @@
           listed. Select column headings to sort.
         </p>
         <div class="table-wrap">
-          <table id="projects">
+          <table class="ds-table" id="projects">
             <caption class="small">
               Epoch AI US projects
             </caption>
@@ -213,7 +217,7 @@
           >
         </div>
         <div class="table-wrap">
-          <table id="moratoriums">
+          <table class="ds-table" id="moratoriums">
             <caption class="small" id="moratorium-total">
               Sourced actions
             </caption>
@@ -230,12 +234,13 @@
           </table>
         </div>
       </section>
+<section class="ds-section ds-section--dark key-figure" aria-label="Project coverage"><p class="ds-eyebrow">Large AI infrastructure</p><div class="ds-mega" data-project-count>Unavailable</div><h2>US projects in the Epoch AI dataset</h2><p>Coverage focuses on large AI data centers. It is not an inventory of all facilities.</p></section>
     </main>
-    <footer>
+    <footer class="ds-footer"><div class="ds-container">
       Public data. Visible sources. Updated weekly.
       <a href="about.html">Sources &amp; attribution</a> ·
       <a href="data/changes.xml">RSS feed</a>
       <div id="fetch-dates"></div>
-    </footer>
+    </div></footer>
   </body>
 </html>

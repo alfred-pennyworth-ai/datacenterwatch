@@ -26,7 +26,10 @@
       name="twitter:description"
       content="An append-only record of changes in Epoch AI, OpenStreetMap and the curated moratorium list."
     />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/ds.js" defer></script>
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -36,23 +39,24 @@
     <script type="module" src="assets/changes.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <nav aria-label="Main">
-        <a class="brand" href="index.html">datacenter<span>watch</span></a
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Last successful retrieval · <span id="freshness">Unavailable</span> · <a href="about.html">Sources</a></div>
+    <header class="ds-header">
+      <div class="ds-container"><nav aria-label="Main">
+        <a class="ds-brand" href="index.html">datacenter<span>watch</span></a
         ><a href="index.html">Explore</a
-        ><a href="changes.html">Weekly changes</a
+        ><a href="changes.html" aria-current="page">Weekly changes</a
         ><a href="about.html">Sources &amp; method</a>
-      </nav>
+      </nav></div>
     </header>
     <main id="main">
-      <div class="eyebrow">Dataset history</div>
+      <div class="ds-hero"><div class="ds-eyebrow">Dataset history</div>
       <h1>The weekly record.</h1>
-      <p class="intro">
+      <p class="ds-lead">
         New projects, revised estimates, map edits and newly curated actions.
         These are changes to source datasets, not necessarily events that
         happened that week.
-      </p>
+      </p><div class="ds-pill-row"><span class="ds-pill-stat">Epoch AI US projects <strong data-project-count>Unavailable</strong></span></div></div>
       <p>
         <a href="data/changes.xml">Subscribe via RSS</a> ·
         <a href="data/changes.json">Download JSON</a>
@@ -60,11 +64,11 @@
       <p id="tracking" role="status">Loading history…</p>
       <div id="changes-list"></div>
     </main>
-    <footer>
+    <footer class="ds-footer"><div class="ds-container">
       Public data. Visible sources. Updated weekly.
       <a href="about.html">Sources &amp; attribution</a> ·
       <a href="data/changes.xml">RSS feed</a>
       <div id="fetch-dates"></div>
-    </footer>
+    </div></footer>
   </body>
 </html>

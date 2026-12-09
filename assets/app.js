@@ -77,6 +77,14 @@ $("#data-status").textContent = [
 ]
   .filter(Boolean)
   .join(" ");
+// Resolve shared chart tokens once for Leaflet's Canvas presentation options.
+const chartStyle = getComputedStyle(document.documentElement);
+const series = { operating: 1, construction: 5, unknown: 6, osm: 7 };
+const markerStyle = (category) => {
+  const number = series[category] || series.unknown;
+  const color = chartStyle.getPropertyValue(`--ds-chart-${number}`).trim();
+  return { color, fillColor: color, className: `ds-series-${number}` };
+};
 let map, epochLayer, osmLayer, originMarker;
 if (window.L) {
   map = L.map("map", { preferCanvas: true }).setView([39.5, -98.3], 4);
@@ -153,7 +161,7 @@ function drawOSM() {
         : `<strong>${escape(p.name || "Unnamed OSM data center")}</strong><br>${escape(p.operator)}<br>${escape(Object.values(p.address || {}).join(", "))}<br>${link(`https://www.openstreetmap.org/${p.id}`, "OpenStreetMap record")}${p.website ? "<br>" + link(p.website, "Website") : ""}`;
     L.circleMarker([lat, lon], {
       radius: group.length > 1 ? Math.min(14, 5 + Math.log2(group.length)) : 3,
-      color: "#3f5eaa",
+      ...markerStyle("osm"),
       weight: 1,
       fillOpacity: 0.65,
     })
@@ -228,17 +236,12 @@ function render() {
     epochLayer.clearLayers();
     for (const p of filtered)
       if (p.location?.lat != null) {
-        const colors = {
-          operating: "#176e56",
-          construction: "#b87512",
-          unknown: "#738582",
-        };
         L.circleMarker([p.location.lat, p.location.lon], {
           radius:
             p.power == null
               ? 5
               : Math.max(4, Math.min(30, Math.sqrt(p.power) * 0.6)),
-          color: colors[p.category] || colors.unknown,
+          ...markerStyle(p.category),
           fillOpacity: 0.65,
           weight: 2,
         })

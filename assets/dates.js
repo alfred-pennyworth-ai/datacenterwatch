@@ -33,6 +33,10 @@ async function populateDates() {
     checkNode.textContent = checks?.fetched_at
       ? `Source URLs last checked ${checks.fetched_at.slice(0, 10)}.`
       : "Source URL checks unavailable or incomplete.";
+  const freshness = document.getElementById("freshness");
+  if (freshness) freshness.textContent = `Epoch: ${epoch?.fetched_at?.slice(0, 10) || "Unavailable"} · OSM: ${osm?.fetched_at?.slice(0, 10) || "Unavailable"}`;
+  for (const node of document.querySelectorAll("[data-project-count]"))
+    node.textContent = Array.isArray(epoch?.projects) ? epoch.projects.length.toLocaleString() : "Unavailable";
   const footer = document.getElementById("fetch-dates");
   if (footer)
     footer.textContent = `Last successful retrieval — Epoch: ${epoch?.fetched_at?.slice(0, 10) || "unavailable"} · OSM: ${osm?.fetched_at?.slice(0, 10) || "unavailable"}`;
